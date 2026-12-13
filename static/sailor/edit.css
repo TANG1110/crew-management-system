@@ -1,0 +1,28 @@
+.form-box {
+    width: 500px;
+    margin: 30px auto;
+}
+
+.form-item {
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.form-item input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background: #1e90ff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}

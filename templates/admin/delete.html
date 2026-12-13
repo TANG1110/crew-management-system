@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除船员</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/delete.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">删除船员</h1>
+            <div class="form-box">
+                <form method="POST" action="/admin/delete">
+                    <div class="form-item">
+                        船员姓名 <span>*</span>:
+                        <input type="text" name="name" required placeholder="输入要删除的船员姓名">
+                    </div>
+                    <button type="submit" class="submit-btn blue-btn" >确认删除</button>
+                    <!-- 操作提示 -->
+                    {% if msg %}
+                    <div class="tip-msg {{ 'success' if '成功' in msg else 'error' }}">
+                        {{ msg }}
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+ 
+</body>
+
+</html>

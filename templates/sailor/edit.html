@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修改个人信息</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sailor/edit.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sailor/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">修改个人信息</h1>
+            <div class="form-box">
+                <form method="POST" action="/sailor/edit">
+                    <div class="form-item">
+                        联系电话:
+                        <input type="text" name="phone" value="{{ info.phone }}" placeholder="修改联系电话">
+                    </div>
+                    <div class="form-item">
+                        家庭电话:
+                        <input type="text" name="family_phone" value="{{ info.family_phone }}" placeholder="修改家庭电话">
+                    </div>
+                    <div class="form-item">
+                        联系地址:
+                        <input type="text" name="address" value="{{ info.address }}" placeholder="修改联系地址">
+                    </div>
+                    <button type="submit" class="submit-btn">提交修改</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

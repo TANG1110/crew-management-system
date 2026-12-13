@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>船员个人中心</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sailor/information.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sailor/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">个人信息</h1>
+       
+
+            <h3>基础个人资料</h3>
+            <div class="info-row">姓名：{{ info.name }}</div>
+            <div class="info-row">性别：{{ info.gender }}</div>
+            <div class="info-row">年龄：{{ info.age }}</div>
+            <div class="info-row">身份证号：{{ info.id_card }}</div>
+            <div class="info-row">联系电话：{{ info.phone }}</div>
+            <div class="info-row">家庭电话：{{ info.family_phone }}</div>
+            <div class="info-row">联系地址：{{ info.address }}</div>
+
+            <h3>证书信息</h3>
+            <div class="info-row">证书编号：{{ info.cert_no }}</div>
+            <div class="info-row">证书有效期：{{ info.cert_valid }}</div>
+            <div class="info-row">
+                证书状态：
+                <span class="cert-status 
+                    {% if info.cert_status == '已过期' %}status-expired
+                    {% elif info.cert_status == '即将过期' %}status-warning
+                    {% else %}status-normal{% endif %}">
+                    {{ info.cert_status }}
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

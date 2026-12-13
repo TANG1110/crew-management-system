@@ -1,0 +1,27 @@
+.info-row {
+    line-height: 2.2;
+    font-size: 16px;
+}
+
+h3 {
+    margin: 25px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+/* 证书状态颜色 */
+.cert-status {
+    font-weight: bold;
+}
+
+.status-normal {
+    color: green;
+}
+
+.status-warning {
+    color: orange;
+}
+
+.status-expired {
+    color: red;
+}

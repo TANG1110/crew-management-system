@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.chart {
+    flex: 1;
+    min-width: 400px;
+    height: 400px;
+}
+
+h2 {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 15px 0;
+    border-left: 4px solid #409eff;
+    padding-left: 10px;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* 左侧菜单固定宽度 */
+.left-menu {
+    width: 240px;
+    flex-shrink: 0;
+    background: #f8f9fa;
+    border-right: 1px solid #eee;
+}
+
+/* 右侧内容自适应 */
+.right-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f5f7fa;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* 统一图表容器样式：两列并排 + 美观卡片样式 */
+.box {
+    width: 48%;
+    height: 420px;
+    float: left;
+    margin: 1%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 10px;
+}

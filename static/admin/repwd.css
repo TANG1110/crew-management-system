@@ -1,0 +1,45 @@
+.form-item {
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-item label {
+    width: 100px;
+    font-size: 15px;
+}
+
+.form-item input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 280px;
+}
+
+.search-btn,
+.submit-btn {
+    padding: 8px 20px;
+    background: #1e90ff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    display: block;
+    margin: 20px auto;
+}
+
+hr {
+    margin: 20px 0;
+    border-top: 1px solid #eee;
+}
+
+.tip {
+    text-align: center;
+    color: #888;
+    margin-top: 30px;
+}

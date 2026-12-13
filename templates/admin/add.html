@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增船员</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/add.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">新增船员</h1>
+
+            <!-- 操作提示 -->
+            {% if msg %}
+            <div class="tip-msg {{ 'success' if '成功' in msg else 'error' }}">
+                {{ msg }}
+            </div>
+            {% endif %}
+
+            <div class="form-box">
+                <form method="post" action="/admin/add" class="add-form">
+                    <div class="form-item">
+                        <label>姓名 <span class="required">*</span></label>
+                        <input type="text" name="name" placeholder="请输入船员姓名" required>
+                    </div>
+                    <div class="form-item">
+                        <label>性别 <span class="required">*</span></label>
+                        <select name="gender" required>
+                            <option value="">请选择性别</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label>年龄 <span class="required">*</span></label>
+                        <input type="number" name="age" placeholder="请输入年龄" required>
+                    </div>
+                    <div class="form-item">
+                        <label>身份证号 <span class="required">*</span></label>
+                        <input type="text" name="id_card" placeholder="请输入18位身份证号" required>
+                    </div>
+                    <div class="form-item">
+                        <label>联系电话 <span class="required">*</span></label>
+                        <input type="text" name="phone" placeholder="请输入11位手机号" required>
+                    </div>
+                    <div class="form-item">
+                        <label>家属电话 <span class="required">*</span></label>
+                        <input type="text" name="family_phone" placeholder="请输入家属联系电话" required>
+                    </div>
+                    <div class="form-item">
+                        <label>联系地址 <span class="required">*</span></label>
+                        <input type="text" name="address" placeholder="请输入详细联系地址" required>
+                    </div>
+                    <div class="form-item">
+                        <label>合同期限(月) <span class="required">*</span></label>
+                        <input type="text" name="contract_term" placeholder="例：12" required>
+                    </div>
+                    <div class="form-item">
+                        <label>在岗状态 <span class="required">*</span></label>
+                        <select name="status" required>
+                            <option value="">请选择在岗状态</option>
+                            <option value="在岗">在岗</option>
+                            <option value="离岗">离岗</option>
+                            <option value="待岗">待岗</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label>登录密码 <span class="required">*</span></label>
+                        <input type="text" name="password" placeholder="请设置船员登录密码" required>
+                    </div>
+                    <div class="form-item">
+                        <label>证书编号<span class="required">*</span></label>
+                        <input type="text" name="cert_no" placeholder="请输入船员适任证编号,例如:cert-2026-01-03" required>
+                    </div>
+                    <div class="form-item">
+                        <label >船员等级<span class="required">*</span></label>
+                        <select name="level" required>
+                            <option value="">请选择等级<span class="required">*</span></option>
+                            <option value="高级船员">高级船员</option>
+                            <option value="普通船员">低级船员</option>
+                            <option value="管理级船员">中级船员</option>
+                        </select>
+                    </div>
+                    <div class="form-item">
+                        <label >证书有效期<span class="required">*</span></label>
+                        <input type="date" name="cert_valid" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">提交保存</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

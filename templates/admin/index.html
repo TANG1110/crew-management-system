@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员中心</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/index.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">管理员操作中心</h1>
+            <p class="welcome">欢迎管理员：{{ session.user_name }}</p>
+            <p class="tip">请在左侧菜单选择功能进行操作</p>
+
+        <!-- templates/admin/cert_warning.html -->
+        <div class="cert-warning-box">
+            <h3 class="cert-warning-title">证书预警提醒</h3>
+        
+            {% if warn_data and warn_data|length > 0 %}
+            <table class="cert-warning-table">
+                <thead>
+                    <tr>
+                        <th>船员编号</th>
+                        <th>姓名</th>
+                        <th>证书编号</th>
+                        <th>证书有效期</th>
+                        <th>证书状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in warn_data %}
+                    <tr>
+                        <td>{{ item.sailor_id }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.cert_no }}</td>
+                        <td>{{ item.cert_valid }}</td>
+                        <td
+                            class="{% if item.cert_status == '已过期' %}status-expired{% elif item.cert_status == '即将过期' %}status-soon{% endif %}">
+                            {{ item.cert_status }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="cert-normal-text">暂无证书过期/即将过期提醒，所有证书状态正常 ✅</p>
+            {% endif %}
+        </div>
+        </div>
+    </div>
+</body>
+
+</html>

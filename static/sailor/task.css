@@ -1,0 +1,10 @@
+.task-row {
+    line-height: 2.2;
+    font-size: 16px;
+}
+
+h3 {
+    margin: 25px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}

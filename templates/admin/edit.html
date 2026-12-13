@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修改船员信息</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/edit.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+
+        <div class="right-content">
+            <h1 class="fixed-title">修改船员信息</h1>
+
+            <form method="get" action="/admin/edit" class="search-form">
+                <div class="form-item">
+                    <label>船员姓名</label>
+                    <input type="text" name="name" placeholder="请输入姓名查询信息" required>
+                    <button type="submit" class="blue-btn">一键查询</button>
+                </div>
+            </form>
+
+            <hr>
+
+            {% if sailor %}
+            <form method="post" action="/admin/edit">
+                <input type="hidden" name="sailor_id" value="{{ sailor.sailor_id }}">
+                <div class="form-item">
+                    <label>姓名(必填)</label>
+                    <input type="text" name="name" value="{{ sailor.name }}" required>
+                </div>
+                <div class="form-item">
+                    <label>性别(必填)</label>
+                    <input type="text" name="gender" value="{{ sailor.gender }}" required>
+                </div>
+                <div class="form-item">
+                    <label>年龄</label>
+                    <input type="text" name="age" value="{{ sailor.age }}">
+                </div>
+                <div class="form-item">
+                    <label>身份证号(必填)</label>
+                    <input type="text" name="id_card" value="{{ sailor.id_card }}" required>
+                </div>
+                <div class="form-item">
+                    <label>联系电话(必填)</label>
+                    <input type="text" name="phone" value="{{ sailor.phone }}" required>
+                </div>
+                <div class="form-item">
+                    <label>家属电话</label>
+                    <input type="text" name="family_phone" value="{{ sailor.family_phone }}">
+                </div>
+                <div class="form-item">
+                    <label>联系地址</label>
+                    <input type="text" name="address" value="{{ sailor.address }}">
+                </div>
+                <div class="form-item">
+                    <label>所属部门</label>
+                    <input type="text" name="department" value="{{ sailor.department }}">
+                </div>
+                <div class="form-item">
+                    <label>岗位</label>
+                    <input type="text" name="position" value="{{ sailor.position }}">
+                </div>
+                <div class="form-item">
+                    <label>船员等级</label>
+                    <input type="text" name="level" value="{{ sailor.level }}">
+                </div>
+                <div class="form-item">
+                    <label>船员证编号</label>
+                    <input type="text" name="cert_no" value="{{ sailor.cert_no }}">
+                </div>
+                <div class="form-item">
+                    <label>证书有效期</label>
+                    <input type="text" name="cert_valid" value="{{ sailor.cert_valid }}">
+                </div>
+                <div class="form-item">
+                    <label>上船日期</label>
+                    <input type="text" name="boarding_date" value="{{ sailor.boarding_date }}">
+                </div>
+                <div class="form-item">
+                    <label>合同期限(月)</label>
+                    <input type="text" name="contract_term" value="{{ sailor.contract_term }}">
+                </div>
+                <div class="form-item">
+                    <label>任职船舶</label>
+                    <input type="text" name="ship_name" value="{{ sailor.ship_name }}">
+                </div>
+                <div class="form-item">
+                    <label>值班班次</label>
+                    <input type="text" name="shift" value="{{ sailor.shift }}">
+                </div>
+                <div class="form-item">
+                    <label>在岗状态</label>
+                    <input type="text" name="status" value="{{ sailor.status }}">
+                </div>
+                <button type="submit" class="blue-btn submit-btn">确认修改保存</button>
+            </form>
+            {% else %}
+            <p class="tip">输入姓名点击查询，自动加载船员信息</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

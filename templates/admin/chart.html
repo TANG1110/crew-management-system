@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>数据统计中心</title>
+    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/chart.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-menu">
+            {% include 'admin/left_menu.html' %}
+        </div>
+        <div class="right-content">
+            <h1>📊 船员管理数据统计中心</h1>
+
+            <div class="box" id="gender"></div>
+            <div class="box" id="level"></div>
+            <div class="box" id="ageGroup"></div>
+            <div class="box" id="status"></div>
+
+            <script>
+                var genderData = JSON.parse('{{ gender | tojson | safe }}');
+                var levelData = JSON.parse('{{ level | tojson | safe }}');
+                var ageGroupData = JSON.parse('{{ age_group | tojson | safe }}');
+                var statusData = JSON.parse('{{ status | tojson | safe }}');
+
+                // 性别饼图 + 百分比
+                echarts.init(document.getElementById('gender')).setOption({
+                    title: { text: '性别比例', left: 'center' },
+                    tooltip: { trigger: 'item' },
+                    series: [{
+                        type: 'pie',
+                        radius: '65%',
+                        data: genderData,
+                        // 显示百分比
+                        label: {
+                            formatter: "{b}: {c} 人 ({d}%)"
+                        }
+                    }]
+                });
+
+                // 证书等级饼图 + 百分比
+                echarts.init(document.getElementById('level')).setOption({
+                    title: { text: '证书等级比例', left: 'center' },
+                    tooltip: { trigger: 'item' },
+                    series: [{
+                        type: 'pie',
+                        radius: '65%',
+                        data: levelData,
+                        label: {
+                            formatter: "{b}: {c} 人 ({d}%)"
+                        }
+                    }]
+                });
+
+                // 年龄柱状图
+                echarts.init(document.getElementById('ageGroup')).setOption({
+                    title: { text: '船员年龄分布', left: 'center' },
+                    xAxis: {
+                        type: 'category',
+                        data: ageGroupData.map(item => item.name)
+                    },
+                    yAxis: { type: 'value' },
+                    series: [{
+                        type: 'bar',
+                        data: ageGroupData.map(item => item.value)
+                    }]
+                });
+
+                // 在岗状态饼图 + 百分比
+                echarts.init(document.getElementById('status')).setOption({
+                    title: { text: '船员在岗状态分布', left: 'center' },
+                    tooltip: { trigger: 'item' },
+                    series: [{
+                        type: 'pie',
+                        radius: '65%',
+                        data: statusData,
+                        label: {
+                            formatter: "{b}: {c} 人 ({d}%)"
+                        }
+                    }]
+                });
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>

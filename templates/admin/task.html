@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分配工作任务</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/task.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">分配工作任务</h1>
+
+            <!-- 提示信息 -->
+            {% if msg %}
+            <div class="tip-msg {{ 'success' if '成功' in msg else 'error' }}">
+                {{ msg }}
+            </div>
+            {% endif %}
+
+            <div class="form-box">
+                <form method="post" action="/admin/task" class="task-form">
+                    <div class="form-item">
+                        <label>船员姓名 <span class="required">*</span></label>
+                        <input type="text" name="name" placeholder="请输入船员姓名" required>
+                    </div>
+
+                    <div class="form-item">
+                        <label>所属部门 <span class="required">*</span></label>
+                        <select name="department" required>
+                            <option value="">请选择部门</option>
+                            <option value="驾驶部">驾驶部</option>
+                            <option value="机舱部">机舱部</option>
+                            <option value="甲板部">甲板部</option>
+                            <option value="事务部">事务部</option>
+                        </select>
+                    </div>
+
+                    <div class="form-item">
+                        <label>岗位 <span class="required">*</span></label>
+                        <select name="position" required>
+                            <option value="">请选择岗位</option>
+                            <option value="船长">船长</option>
+                            <option value="大副">大副</option>
+                            <option value="二副">二副</option>
+                            <option value="轮机长">轮机长</option>
+                            <option value="水手">水手</option>
+                            <option value="厨师">厨师</option>
+                        </select>
+                    </div>
+
+            
+
+                    <div class="form-item">
+                        <label>任职船舶 <span class="required">*</span></label>
+                        <input type="text" name="ship_name" placeholder="请输入船舶名称" required>
+                    </div>
+
+                    <div class="form-item">
+                        <label>值班班次</label>
+                        <select name="shift">
+                            <option value="白班">白班</option>
+                            <option value="夜班">夜班</option>
+                            <option value="轮班">轮班</option>
+                        </select>
+                    </div>
+
+                    <div class="form-item">
+                        <label>上船日期</label>
+                        <input type="date" name="board_date">
+                    </div>
+
+                    <button type="submit" class="submit-btn">确认分配</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

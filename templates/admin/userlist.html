@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查看账号</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/userlist.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">系统账号列表</h1>
+            <table border="1" cellpadding="8" cellspacing="0" style="width:100%;margin-top:20px;">
+                <tr >
+                    <th>用户名</th>
+                    <th>角色</th>
+          
+                    <th>创建时间</th>
+                </tr>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.role }}</td>
+                
+                    <td>{{ u.create_time }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

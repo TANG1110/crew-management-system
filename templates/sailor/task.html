@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岗位与任务信息</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sailor/task.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sailor/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">我的岗位与任务</h1>
+            <h3>当前岗位信息</h3>
+            <div class="task-row">所属部门：{{ task.department if task else '暂无数据' }}</div>
+            <div class="task-row">岗位：{{ task.position if task else '暂无数据' }}</div>
+            <div class="task-row">任职船舶：{{ task.ship_name if task else '暂无数据' }}</div>
+            <div class="task-row">值班班次：{{ task.shift if task else '暂无数据' }}</div>
+            <div class="task-row">上船日期：{{ task.board_date if task else '暂无数据' }}</div>
+        </div>
+    </div>
+</body>
+
+</html>

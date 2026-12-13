@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统通知</title>
+    <!-- 只引入全局样式 + 当前页独立样式 -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sailor/index.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'sailor/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">系统通知</h1>
+                <p class="welcome">欢迎您，{{ info.name }}</p>
+
+            {% if notices %}
+            {% for notice in notices %}
+            <div class="notice-item">
+                <h3>{{ notice.title }}</h3>
+                <p>{{ notice.content }}</p>
+                <small>{{ notice.create_time }}</small>
+            </div>
+            {% endfor %}
+            
+            {% else %}
+            <p class="empty-tip">暂无系统通知</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

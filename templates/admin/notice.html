@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通知管理</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/notice.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+        <div class="right-content">
+            <h1 class="fixed-title">通知管理</h1>
+            <h2>发布新通知</h2>
+            <form method="post">
+                标题：<input type="text" name="title" required><br><br>
+                内容：<textarea name="content" rows="5" required></textarea><br><br>
+                <button type="submit">发布通知</button>
+            </form>
+
+            <hr>
+
+            <h2>历史通知</h2>
+            <table border="1" cellpadding="8">
+                <tr>
+                    <th>标题</th>
+                    <th>内容</th>
+                    <th>时间</th>
+                    <th>操作</th>
+                </tr>
+        {% for notice in notices %}
+        <tr>
+            <td>{{ notice.title }}</td>
+            <td>{{ notice.content }}</td>
+            <td>{{ notice.create_time }}</td>
+            <td>
+                <form action="{{ url_for('admin.delete_notice', notice_id=notice.notice_id) }}" method="post"
+                    onsubmit="return confirm('确定要删除这条通知吗？')">
+                    <button type="submit" class="btn btn-danger btn-sm">删除</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

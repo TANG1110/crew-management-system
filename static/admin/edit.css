@@ -1,0 +1,60 @@
+/* 搜索表单居中 */
+.search-form {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.form-item {
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-item label {
+    width: 130px;
+    font-size: 15px;
+}
+
+/* 输入框更大 */
+.form-item input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* 统一蓝色按钮 */
+.blue-btn {
+    padding: 10px 22px;
+    background: #1e90ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.blue-btn:hover {
+    background: #0e7cd8;
+}
+
+/* 提交按钮居中 */
+.submit-btn {
+    display: block;
+    margin: 30px auto;
+    min-width: 180px;
+}
+
+hr {
+    margin: 25px 0;
+    border-top: 1px solid #eee;
+}
+
+.tip {
+    text-align: center;
+    color: #999;
+    margin-top: 40px;
+    font-size: 16px;
+}

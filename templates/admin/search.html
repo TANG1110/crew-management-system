@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查找船员</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/search.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+        {% include 'admin/left_menu.html' %}
+
+        <div class="right-content">
+            <h1 class="fixed-title">查找船员</h1>
+            <div class="form-box">
+                <form method="get" action="/admin/search">
+                    <div class="form-item">
+                        <label>姓名</label>
+                        <input type="text" name="name" value="{{ request.args.name }}">
+                    </div>
+                    <div class="form-item">
+                        <label>电话</label>
+                        <input type="text" name="phone" value="{{ request.args.phone }}">
+                    </div>
+                    <div class="form-item">
+                        <label>部门</label>
+                        <input type="text" name="department" value="{{ request.args.department }}">
+                    </div>
+                    <div class="form-item">
+                        <label>船舶名</label>
+                        <input type="text" name="ship_name" value="{{ request.args.ship_name }}">
+                    </div>
+                    <div class="form-item">
+                        <label>状态</label>
+                        <input type="text" name="status" value="{{ request.args.status }}">
+                    </div>
+                    <div class="form-item">
+                        <label>证书状态</label>
+                        <input type="text" name="cert_status" placeholder="正常/即将过期/已过期"
+                            value="{{ request.args.cert_status }}">
+                    </div>
+
+                    <button type="submit" class="search-btn">搜索</button>
+                </form>
+            </div>
+            <!-- ✅ 搜索结果提示（纯模板判断，无JS） -->
+            {% if msg %}
+            <div class="search-msg 
+    {% if '❌' in msg %}error{% else %}success{% endif %}">
+                {{ msg }}
+            </div>
+            {% endif %}
+            <!-- 数据表格区域 -->
+            {% if sailors %}
+            <div class="table-box">
+                <table>
+                    <tr>
+                        <th>船员编号</th>
+                        <th>姓名</th>
+                        <th>性别</th>
+                        <th>年龄</th>
+                        <th>身份证</th>
+                        <th>电话</th>
+                        <th>家属电话</th>
+                        <th>联系地址</th>
+                        <th>所属部门</th>
+                        <th>岗位</th>
+                        <th>船员等级</th>
+                        <th>船员证编号</th>
+                        <th>证书有效期</th>
+                        <th>证书状态</th>
+                        <th>上船日期</th>
+                        <th>合同期限</th>
+                        <th>任职船舶</th>
+                        <th>值班班次</th>
+                        <th>在岗状态</th>
+                    </tr>
+                    {% for s in sailors %}
+                    <tr>
+                        <td>{{ s.sailor_id }}</td>
+                        <td>{{ s.name }}</td>
+                        <td>{{ s.gender }}</td>
+                        <td>{{ s.age }}</td>
+                        <td>{{ s.id_card }}</td>
+                        <td>{{ s.phone }}</td>
+                        <td>{{ s.family_phone }}</td>
+                        <td>{{ s.address }}</td>
+                        <td>{{ s.department }}</td>
+                        <td>{{ s.position }}</td>
+                        <td>{{ s.level }}</td>
+                        <td>{{ s.cert_no }}</td>
+                        <td>{{ s.cert_valid }}</td>
+                <td>
+                    {% if s.cert_status == '已过期' %}
+                    <span class="cert-expire">已过期</span>
+                    {% elif s.cert_status == '即将过期' %}
+                    <span class="cert-warn">即将过期</span>
+                    {% else %}
+                    <span class="cert-normal">正常</span>
+                    {% endif %}
+                </td>
+                        <td>{{ s.board_date }}</td>
+                        <td>{{ s.contract_term }}</td>
+                        <td>{{ s.ship_name }}</td>
+                        <td>{{ s.shift }}</td>
+                        <td>{{ s.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+            <div class="empty">
+                <h3>暂无匹配数据</h3>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #cee9fb;
+}
+
+
+/* 提示消息 */
+.tip-msg {
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.tip-msg.success {
+    background: #e6f7ef;
+    color: #0b875a;
+    border: 1px solid #b7ebd0;
+}
+
+.tip-msg.error {
+    background: #fff2f0;
+    color: #f5222d;
+    border: 1px solid #ffccc7;
+}
+
+/* 整体容器 */
+.container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 左侧导航 */
+.left-nav {
+    width: 240px;
+    background: #1e90ff;
+    color: #fff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.left-nav h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menu-group {
+    margin-bottom: 30px;
+}
+
+.menu-group a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 5px 0;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.logout {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 12px;
+    background: #ff4444;
+    border-radius: 5px;
+}
+/* 右侧内容区域 */
+.right-content {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+/* 顶部固定标题 */
+.fixed-title {
+    position: sticky;
+    top: 0;
+    background: #1e90ff;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    z-index: 10;
+    text-align: center;
+}
+
+.welcome {
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.tip {
+    font-size: 18px;
+    margin: 30px 0;
+    text-align: center;
+    color: #666;
+}
+h2 a {
+    color: #fff;
+    text-decoration: none;
+}
